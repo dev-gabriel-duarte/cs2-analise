@@ -784,7 +784,8 @@ const pill=c=>`<span class="pill ${c}">${{forte:"forte",provavel:"provável",fra
     return `<details><summary>Detalhe da demo</summary><p style="padding-top:8px">${d.txt}</p><div class="demo-body">
       <div class="tbl"><table><thead><tr><th></th><th class="num">Rounds</th><th class="num">K–D</th><th class="num">ADR</th><th class="num">KAST</th><th class="num">Vencidos</th></tr></thead><tbody>${side("CT",d.ct,"t-ct")}${side("TR",d.tr,"t-tr")}</tbody></table></div>
       <div>${kv([["ADR (lobby)",`${d.adr[0]} (${d.adr[1]}) · ${d.rk[0]}º de 10`],["KAST (lobby)",`${d.kast[0]}% (${d.kast[1]}%) · ${d.rk[1]}º`],["Tempo até o dano (lobby)",`${d.ttd[0]} ms (${d.ttd[1]}) · ${d.ttd[2]}`],["Primeiro duelo",d.ab],["Kills com HS",d.hs]])}</div>
-      <div>${kv([["Kills de AWP (rounds com AWP)",`${d.awp[0]} (${d.awp[1]})`],["Suas mortes trocadas",d.trd],["Trocas que você fez",d.tk],["Dano de granada por round",fmtN(d.util,1)],["Rounds como último vivo",d.cl]])}</div></div></details>`;
+      <div>${kv([["Kills de AWP (rounds com AWP)",`${d.awp[0]} (${d.awp[1]})`],["Suas mortes trocadas",d.trd],["Trocas que você fez",d.tk],["Dano de granada por round",fmtN(d.util,1)],["Rounds como último vivo",d.cl]])}</div>
+      <div>${d.ctx?kv([["Cansaço (1 a 5)",d.ctx.cansaco],["Partida do dia",d.ctx.partida+"ª"],["Aquecimento",d.ctx.aquec?d.ctx.aquec+" min":"nenhum"]]):`<p class="note">Cansaço, partida do dia e aquecimento não foram registrados nesta partida.</p>`}</div></div></details>`;
   }
   function card(o){
     const m=o.m,w=won(m),d=DEMOS[o.id],dl=m[4]!==null&&m[5]!==null?m[5]-m[4]:null;
