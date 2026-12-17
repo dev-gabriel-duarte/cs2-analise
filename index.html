@@ -3,310 +3,365 @@
 <title>Dossiê 4gabs CS2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-/* Painel escuro estilo HUD: grade no fundo, cartões com cantos em âmbar, títulos em Rajdhani.
-   Você em âmbar, lobby em cinza, CT em azul, TR em laranja, renz0rd em violeta. O tema é escuro nos dois modos do sistema. */
+/* Layout: trilho de navegação à esquerda, agrupado pela origem dos dados (csstats, demos, plano); conteúdo em coluna de até 1060px.
+   Fio condutor: as faixas de cor do CS Rating do Premier (roxo 15–20 mil, rosa 20–25 mil, vermelho 25 mil+), no selo inclinado e na régua.
+   CT em azul e TR em laranja marcam o lado em todo o texto; renz0rd em verde-azulado no comparativo. */
 :root{
-  --bg:#0b0d10; --panel:#12161b; --panel2:#171c22; --well:#0f1317; --line:#262d36; --ink:#e8ecf1; --muted:#8a94a1;
-  --accent:#f2a33a; --good:#4cc38a; --bad:#ef5a5a; --ct:#6aa7e0; --tr:#e0a43a; --rz:#b48cf0;
-  --ct-soft:rgba(106,167,224,.07); --tr-soft:rgba(224,164,58,.07);
-  --f-head:"Rajdhani",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
-:root[data-theme="dark"]{color-scheme:dark}
+  --bg:#e7eaee; --panel:#f8f9fb; --well:#dde2e8; --line:#c6cdd6; --ink:#141922; --muted:#566070;
+  --accent:#6c43cc; --badge:#6a40cc; --tier2:#c4368a; --tier3:#c92f37;
+  --ct:#2a69ad; --tr:#b8600f; --good:#1d7b48; --bad:#bc3a2a; --rz:#0b7a7b;
+  --ct-soft:rgba(42,105,173,.09); --tr-soft:rgba(184,96,15,.09); --acc-soft:rgba(108,67,204,.10);
+  --on-fill:#ffffff;
+  --f-disp:"Big Shoulders Display","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1016; --panel:#151a22; --well:#1d242e; --line:#2b3441; --ink:#e6eaf0; --muted:#97a2b0;
+  --accent:#a98bf6; --badge:#7a52e0; --tier2:#ec74bd; --tier3:#f0646a;
+  --ct:#72aaea; --tr:#e99a48; --good:#4fc489; --bad:#f06b5b; --rz:#3fc6c2;
+  --ct-soft:rgba(114,170,234,.10); --tr-soft:rgba(233,154,72,.10); --acc-soft:rgba(169,139,246,.12);
+  --on-fill:#0b0e13; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1016; --panel:#151a22; --well:#1d242e; --line:#2b3441; --ink:#e6eaf0; --muted:#97a2b0;
+  --accent:#a98bf6; --badge:#7a52e0; --tier2:#ec74bd; --tier3:#f0646a;
+  --ct:#72aaea; --tr:#e99a48; --good:#4fc489; --bad:#f06b5b; --rz:#3fc6c2;
+  --ct-soft:rgba(114,170,234,.10); --tr-soft:rgba(233,154,72,.10); --acc-soft:rgba(169,139,246,.12);
+  --on-fill:#0b0e13; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
-  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:32px 32px}
-a{color:var(--accent)}
-p{margin:0;max-width:75ch}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+a{color:var(--accent);text-underline-offset:2px}
+p{margin:0;max-width:72ch}
 b,strong{font-weight:600}
-/* topo */
-.top{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.topin{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:16px;height:54px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;letter-spacing:.12em;color:var(--accent);font-size:16px;white-space:nowrap;text-decoration:none}
-.brand svg{width:22px;height:22px;flex:none}
-.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;height:100%;min-width:0}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{display:flex;align-items:center;padding:0 9px;font-family:var(--f-head);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:var(--muted);white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
-.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.tabs .sep{flex:none;width:1px;background:var(--line);margin:14px 6px}
-/* layout: perfil fixo à esquerda, página à direita */
-.layout{max-width:1280px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 56px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
-.sidecol{position:sticky;top:72px;display:grid;gap:12px}
-main{min-width:0}
-.page{display:flex;flex-direction:column;gap:18px;min-width:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* trilho */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start}
+.rail{position:sticky;top:env(safe-area-inset-top,0px);max-height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:22px;
+  padding-block:22px 22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;border-right:1px solid var(--line);background:var(--panel);min-height:100dvh}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none;color:var(--accent)}
+.brand b{display:block;font-family:var(--f-disp);font-weight:800;font-size:28px;line-height:.95;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.grp{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px 10px}
+.grp:first-child{margin-top:0}
+.tabs a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+.tabs a::before{content:"";width:7px;height:7px;flex:none;border:1.5px solid var(--line);transform:skewX(-14deg)}
+.tabs a:hover{background:var(--well)}
+.tabs a[aria-current="page"]{background:var(--acc-soft);font-weight:600}
+.tabs a[aria-current="page"]::before{background:var(--accent);border-color:var(--accent)}
+.railfoot{margin-top:auto;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.railfoot .sub{font-size:12px}
+main{min-width:0;padding-block:30px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{display:flex;flex-direction:column;gap:18px;max-width:1060px;margin:0 auto;min-width:0}
 .page[hidden]{display:none!important}
-/* cartões */
-.card,.box,.summary{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:3px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}
-.br::before,.br::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--accent);border-style:solid;opacity:.85;pointer-events:none}
-.br::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
-.br::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-.k{font-family:var(--f-head);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted);margin:0}
-.v{font-family:var(--f-head);font-weight:700;font-size:44px;line-height:1.05;margin:0;font-variant-numeric:tabular-nums}
-.v small{font-size:16px;color:var(--muted);font-weight:600;margin-left:6px}
-.sub{color:var(--muted);font-size:12px;margin:0}
+
+/* tipografia */
 h1,h2,h3{margin:0;text-wrap:balance}
-.ph{display:flex;flex-direction:column;gap:10px}
+.ph{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
 .ph-t{display:flex;align-items:baseline;gap:10px}
-.ph-t span{font-family:var(--f-head);font-weight:700;color:var(--accent);font-size:15px;letter-spacing:.1em}
-h1{font-family:var(--f-head);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:26px;line-height:1.1}
-h2{font-family:var(--f-head);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:19px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-left:3px solid var(--accent);padding-left:10px;margin-top:8px}
-h2 .tag{font-family:var(--f-body);font-size:12px;color:var(--muted);letter-spacing:0;font-weight:400;text-transform:none}
-h3{font-family:var(--f-head);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;line-height:1.3}
-.eyebrow{font-family:var(--f-head);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.lead,.find{font-size:16px;max-width:78ch}
-.lead b,.find b{color:var(--accent);font-weight:600}
+h1{font-family:var(--f-disp);font-weight:800;font-size:clamp(40px,6vw,56px);line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+h2{font-family:var(--f-disp);font-weight:700;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:14px}
+h2 .tag{font-family:var(--f-mono);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--muted)}
+h3{font-family:var(--f-body);font-weight:600;font-size:15px;line-height:1.3}
+.eyebrow,.k{font-family:var(--f-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
+.lead,.find{font-size:17px;line-height:1.5;max-width:68ch}
+.lead b,.find b{color:var(--accent)}
 .note{font-size:12.5px;color:var(--muted)}
+.sub{font-size:12.5px;color:var(--muted);margin:0}
 section{display:flex;flex-direction:column;gap:14px}
-.grid2,.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.gstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-/* listas chave–valor */
+.v{font-family:var(--f-disp);font-weight:800;font-size:46px;line-height:1;margin:0;font-variant-numeric:tabular-nums;letter-spacing:.005em}
+.v small{font-family:var(--f-body);font-size:13px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+
+/* superfícies: cartão só onde separa um objeto */
+.card,.box,.summary{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.grid2,.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+
+/* selo do CS Rating */
+.badge{display:inline-flex;align-self:flex-start;background:var(--badge);color:#fff;padding:6px 22px 4px;transform:skewX(-14deg);margin-left:6px}
+.badge span{display:block;transform:skewX(14deg);font-family:var(--f-disp);font-weight:800;font-size:68px;line-height:1;font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;align-items:center;padding:22px}
+.hero-id{display:flex;flex-direction:column;gap:10px}
+.hero-track{display:flex;flex-direction:column;gap:6px;min-width:0}
+.track svg,.hero-track svg,.chart svg{width:100%;height:auto;display:block}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:0}
+.kpis>div{padding:16px 16px 14px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpis>div:first-child{border-left:0}
+.kpis .v{font-size:40px}
+
+/* listas */
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;font-size:14px;margin:0}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .mini{display:flex;flex-direction:column;gap:8px}
-.mini div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}
+.mini div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
 .mini div:last-child{border-bottom:0;padding-bottom:0}
-.mini em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
-/* barra de progresso e perfil */
-.player{display:flex;gap:12px;align-items:center}
-.player svg{width:52px;height:52px;flex:none}
-.player b{display:block;font-family:var(--f-head);font-size:24px;letter-spacing:.04em;line-height:1.1}
-.player span{color:var(--muted);font-size:12px}
-.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.pr div{background:var(--well);border:1px solid var(--line);padding:8px 4px}
-.pr b{display:block;font-family:var(--f-head);font-size:19px;font-variant-numeric:tabular-nums}
-.pr span{font-family:var(--f-head);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.bar{position:relative;height:8px;background:var(--well);border:1px solid var(--line)}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
-.bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-/* barras horizontais (clutch, mapas) */
-.hbars{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-variant-numeric:tabular-nums}
-.hbars b{font-family:var(--f-head);font-size:15px}
-.hbars .p{font-family:var(--f-head);font-weight:700;font-size:15px;text-align:right}
-.hbars .t{height:4px;background:var(--well);border:1px solid var(--line);position:relative}
-.hbars .t i{position:absolute;inset:-1px auto -1px 0;background:var(--accent)}
-.hbars .w{font-size:12px;color:var(--muted);text-align:right}
-/* tabela pequena dentro de cartão */
+.mini em{font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.tops{display:flex;flex-direction:column;gap:7px;counter-reset:t}
+.tops div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:7px;counter-increment:t}
+.tops div::before{content:counter(t);font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.tops div:last-child{border:0;padding:0}
+.tops b{font-family:var(--f-disp);font-weight:700;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.hbars{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:9px 12px;align-items:center;font-variant-numeric:tabular-nums}
+.hbars>b{font-family:var(--f-mono);font-size:12px;font-weight:500}
+.hbars .p{font-family:var(--f-disp);font-weight:700;font-size:20px;line-height:1;text-align:right}
+.hbars .t{height:8px;background:var(--well);border-radius:2px;position:relative;overflow:hidden}
+.hbars .t i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.hbars .w{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-align:right}
+.bar{position:relative;height:6px;background:var(--well);border-radius:2px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:2px}
+
+/* últimas 10: placas inclinadas como o selo */
+.l10{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 10px;padding-left:4px}
+@media (min-width:1180px){.l10{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.l10 a{display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 4px 6px;text-decoration:none;color:var(--ink);transform:skewX(-10deg);border:1px solid var(--line);background:var(--panel)}
+.l10 a>*{transform:skewX(10deg)}
+.l10 a.w{background:var(--good);border-color:var(--good);color:var(--on-fill)}
+.l10 a.l{background:transparent;border-color:var(--bad);color:var(--bad)}
+.l10 a:hover{outline:2px solid var(--accent);outline-offset:1px}
+.l10 b{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em}
+.l10 span{font-family:var(--f-disp);font-weight:800;font-size:22px;line-height:1.05;font-variant-numeric:tabular-nums}
+.l10 small{font-size:11px;opacity:.85}
+
+/* cartões de mecânica */
+.mcard{text-decoration:none;color:var(--ink);transition:border-color .15s}
+.mcard:hover{border-color:var(--accent)}
+.mcard .v{font-size:38px}
+.verdict{align-self:flex-start;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
+.verdict.g{background:var(--good);color:var(--on-fill)}
+.verdict.b{background:var(--bad);color:var(--on-fill)}
+
+/* tabelas */
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th{font-family:var(--f-head);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th{font-family:var(--f-mono);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 9px;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
 td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;white-space:nowrap}
 td.g,.g{color:var(--good)} td.b,.b{color:var(--bad)}
 th.rz,td.rz{color:var(--rz)}
 td.me{color:var(--accent);font-weight:600}
-/* forma recente e últimas 10 */
-.form{display:flex;gap:5px;flex-wrap:wrap}
-.form span{width:26px;height:26px;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--well)}
-.form .w{color:var(--good);border-top:2px solid var(--good)}.form .l{color:var(--bad);border-top:2px solid var(--bad)}
-.l10{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-@media (min-width:1240px){.l10{grid-template-columns:repeat(10,minmax(0,1fr))}}
-.l10 a{display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--well);border:1px solid var(--line);border-top:2px solid var(--line);padding:8px 4px;text-decoration:none;color:var(--ink)}
-.l10 a.w{border-top-color:var(--good)}.l10 a.l{border-top-color:var(--bad)}
-.l10 a:hover,.l10 a:focus-visible{border-color:var(--accent)}
-.l10 b{font-family:var(--f-head);font-size:16px}.l10 a.w b{color:var(--good)}.l10 a.l b{color:var(--bad)}
-.l10 span{font-family:var(--f-head);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-.l10 small{font-size:11px;color:var(--muted)}
-.tops{display:flex;flex-direction:column;gap:6px}
-.tops div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:14px}
-.tops div:last-child{border:0;padding:0}
-.tops b{font-family:var(--f-head);font-size:17px;font-variant-numeric:tabular-nums}
-/* cartão de mecânica */
-.mcard{text-decoration:none;color:var(--ink)}
-.mcard:hover,.mcard:focus-visible{border-color:var(--accent)}
-.mcard .v{font-size:34px}
-.mcard .v small{font-size:14px}
-.verdict{font-family:var(--f-head);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.verdict.g{color:var(--good)}.verdict.b{color:var(--bad)}
+
 /* comparação com o lobby */
 .cmp{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.row .n{font-family:var(--f-head);font-size:22px;font-weight:700;color:var(--muted)}
+.row .n{font-family:var(--f-disp);font-size:26px;font-weight:800;color:var(--muted);line-height:1}
 .row .what b{display:block;font-weight:600}
 .row .what span{font-size:13px;color:var(--muted)}
-.row .vals{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:0}
+.row .vals{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:0}
 .row .vals b{color:var(--ink)}
 .row .vals svg{width:100%;height:24px;display:block}
-.pill{font-family:var(--f-head);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;text-align:center;justify-self:end;white-space:nowrap}
-.pill.forte{background:var(--accent);color:#14100a}
+.pill{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;text-align:center;justify-self:end;white-space:nowrap}
+.pill.forte{background:var(--accent);color:var(--on-fill)}
 .pill.provavel{border:1px solid var(--accent);color:var(--accent)}
 .pill.fraco{border:1px dashed var(--muted);color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:6px}
-.chart svg,.track svg{width:100%;height:auto;display:block}
-.changed{border-left:3px solid var(--accent);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px}
+.changed{background:var(--acc-soft);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
 .summary ul,ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+
 /* lados */
-.side{position:relative;border:1px solid var(--line);border-radius:3px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
-.side.ct{background:linear-gradient(180deg,var(--ct-soft),transparent),var(--panel);border-top:3px solid var(--ct)}
-.side.tr{background:linear-gradient(180deg,var(--tr-soft),transparent),var(--panel);border-top:3px solid var(--tr)}
-.side.rz{border-top:3px solid var(--rz)}
+.side{border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--panel);min-width:0}
+.side.ct{background:linear-gradient(var(--ct-soft),var(--ct-soft)),var(--panel);border-color:var(--ct)}
+.side.tr{background:linear-gradient(var(--tr-soft),var(--tr-soft)),var(--panel);border-color:var(--tr)}
+.side.rz{border-color:var(--rz)}
 .t-ct{color:var(--ct)}.t-tr{color:var(--tr)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tg{font-family:var(--f-head);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:1px 8px;color:var(--muted);background:var(--well)}
+.tg{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:2px 7px;color:var(--muted)}
 .tg.ct{color:var(--ct);border-color:var(--ct)}.tg.tr{color:var(--tr);border-color:var(--tr)}
 .tg.good{color:var(--good);border-color:var(--good)}.tg.demo{color:var(--accent);border-color:var(--accent)}
+
 /* metas */
-.phase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
-.phase .when b{display:block;font-family:var(--f-head);font-size:19px;font-weight:700}
-.phase .when span{font-size:12px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.phase .when b{display:block;font-family:var(--f-disp);font-size:24px;font-weight:800;line-height:1}
+.phase .when span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .goals{display:flex;flex-direction:column;gap:8px}
 .goal{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
 .goal input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
 .goal label{cursor:pointer}
-.goal label em{font-style:normal;font-size:12px;color:var(--muted)}
+.goal label em{font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .goal input:checked+label{color:var(--muted);text-decoration:line-through}
-.goal input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.routine div{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:3px;padding:12px 14px}
-.routine b{display:block;font-family:var(--f-head);font-size:18px;font-weight:700}
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.routine div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.routine b{display:block;font-family:var(--f-disp);font-size:24px;font-weight:800;line-height:1.05}
 .routine span{font-size:13px;color:var(--muted)}
+
 /* partidas */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filters button,.filters select{font:600 13px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:8px 12px;cursor:pointer}
-.filters select{color:var(--ink)}
-.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--panel2)}
-.filters button:focus-visible,.filters select:focus-visible,.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters button,.filters select{font:500 13px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .matches{display:flex;flex-direction:column;gap:10px}
-.match{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--line);border-radius:3px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
-.match.w{border-left-color:var(--good)}.match.l{border-left-color:var(--bad)}
-.mhead{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,.7fr));gap:10px;align-items:center}
-.mhead .map b{font-family:var(--f-head);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:8px}
-.mhead .map span{font-size:12px;color:var(--muted)}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.mhead{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(5,minmax(0,.7fr));gap:10px;align-items:center}
+.mhead .map{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center}
+.mhead .map::before{content:"V";grid-row:1 / 3;display:grid;place-items:center;width:30px;height:34px;font-family:var(--f-disp);font-weight:800;font-size:20px;transform:skewX(-10deg);background:var(--good);color:var(--on-fill)}
+.match.l .mhead .map::before{content:"D";background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+.mhead .map b{font-family:var(--f-disp);font-size:26px;font-weight:800;line-height:1;text-transform:uppercase}
+.mhead .map span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .mstat{display:flex;flex-direction:column}
-.mstat b{font-family:var(--f-head);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-.mstat>span{font-family:var(--f-head);font-weight:600;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.mstat b{font-family:var(--f-disp);font-size:24px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.mstat>span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 .mfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .mfoot a{margin-left:auto;font-size:13px}
 .match details{border-top:1px solid var(--line);padding-top:8px}
-.match summary{cursor:pointer;font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--accent)}
-.match summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.match summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent)}
 .demo-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-top:10px}
 .demo-body .tbl{grid-column:1 / -1}
 .up{color:var(--good)}.down{color:var(--bad)}
-.more{align-self:flex-start;font:600 13px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:2px;padding:9px 14px;cursor:pointer}
+.more{align-self:flex-start;font:500 13px/1 var(--f-body);background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:9px 14px;cursor:pointer}
+
 /* demos: partida a partida */
-.dpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.dpick button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);padding:10px 12px}
-.dpick button.w{border-left-color:var(--good)}.dpick button.l{border-left-color:var(--bad)}
-.dpick button[aria-pressed="true"]{border-color:var(--accent);background:var(--panel2)}
+.dpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.dpick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.dpick button::before{content:"V";grid-row:1 / 4;align-self:center;display:grid;place-items:center;width:24px;height:30px;font-family:var(--f-disp);font-weight:800;font-size:17px;transform:skewX(-10deg);background:var(--good);color:var(--on-fill)}
+.dpick button.l::before{content:"D";background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+.dpick button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--acc-soft)}
 .dpick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.dpick span{font-size:12px;color:var(--muted)}
-.dpick b{font-family:var(--f-head);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.dpick span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.dpick b{font-family:var(--f-disp);font-size:26px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.dhead .v{font-size:52px}
-.res{font-family:var(--f-head);font-weight:700;font-size:20px;letter-spacing:.1em;text-transform:uppercase}
-.res.w{color:var(--good)}.res.l{color:var(--bad)}
-.stat6{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
-.stat6 div{background:var(--well);border:1px solid var(--line);padding:9px 10px}
-.stat6 b{display:block;font-family:var(--f-head);font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
-.stat6 span{font-family:var(--f-head);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dhead .v{font-size:64px}
+.res{font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px;align-self:center}
+.res.w{background:var(--good);color:var(--on-fill)}.res.l{background:var(--bad);color:var(--on-fill)}
+.stat6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:6px}
+.stat6 div{padding:10px 12px;border-left:1px solid var(--line);min-width:0}
+.stat6 div:first-child{border-left:0}
+.stat6 b{display:block;font-family:var(--f-disp);font-size:26px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat6 span{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .why{display:grid;grid-template-columns:130px minmax(0,1fr);margin:0}
 .why dt,.why dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
-.why dt{font-family:var(--f-head);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:12px}
+.why dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:13px}
 .why dt:last-of-type,.why dd:last-of-type{border-bottom:0}
 .rrow{display:flex;flex-direction:column;gap:6px}
 .rr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
-.rr button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--well);border:1px solid var(--line);border-top:3px solid var(--line);padding:4px 0 5px;min-width:0;font-variant-numeric:tabular-nums}
-.rr button.w{border-top-color:var(--good)}.rr button.l{border-top-color:var(--bad)}
-.rr button:hover,.rr button[aria-pressed="true"]{border-color:var(--accent)}
-.rr button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.rr .n{font-size:11px;color:var(--muted)}
-.rr .r{font-family:var(--f-head);font-weight:700;font-size:15px}
-.rr button.w .r{color:var(--good)}.rr button.l .r{color:var(--bad)}
-.rr .kk{font-family:var(--f-head);font-weight:700;font-size:12px;color:var(--accent);min-height:16px}
-.rinfo{background:var(--well);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 12px;font-size:14px;min-height:44px}
-@media (max-width:999px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  /* no celular: perfil no topo da visão geral, configuração e atualização no fim; nas outras abas, nada da coluna */
-  .sidecol{display:contents}
-  main{order:1}
-  .sidecol>.card:not(.br){order:2}
-  body:not([data-page="visao"]) .sidecol>*{display:none}
+.rr button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:3px;padding:4px 0 7px;min-width:0;font-variant-numeric:tabular-nums;overflow:hidden}
+.rr button.w.ct{background:var(--ct);border-color:var(--ct);color:var(--on-fill)}
+.rr button.w.tr{background:var(--tr);border-color:var(--tr);color:var(--on-fill)}
+.rr button.l.ct{border-color:var(--ct);color:var(--ct)}
+.rr button.l.tr{border-color:var(--tr);color:var(--tr)}
+.rr button:hover,.rr button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.rr .n{font-family:var(--f-mono);font-size:10px;opacity:.85}
+.rr .r{font-family:var(--f-disp);font-weight:800;font-size:18px;line-height:1}
+.rr .kk{display:flex;gap:2px;align-items:center;min-height:9px;font-size:10px;line-height:1}
+.rr .kk i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.rr button.p::after{content:"P";position:absolute;top:2px;right:3px;font-family:var(--f-mono);font-size:8.5px;opacity:.9}
+.rr .eq{position:absolute;left:0;bottom:0;height:3px;background:currentColor;opacity:.55}
+.rinfo{background:var(--well);border-radius:6px;padding:10px 14px;font-size:14px;min-height:46px}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;min-height:0;max-height:none;overflow:visible;flex-direction:row;align-items:center;gap:12px;
+    padding-block:8px;padding-right:max(16px,env(safe-area-inset-right,0px));border-right:0;border-bottom:1px solid var(--line)}
+  .brand svg{width:26px;height:26px}
+  .brand b{font-size:22px}
+  .brand small,.grp,.railfoot{display:none}
+  .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{white-space:nowrap;padding:6px 9px;font-size:14px}
+  .tabs a::before{display:none}
+  main{padding-block:20px 56px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpis>div:nth-child(4){border-left:0}
+  .kpis>div:nth-child(n+4){border-top:1px solid var(--line)}
+  .stat6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat6 div:nth-child(4){border-left:0}
+  .stat6 div:nth-child(n+4){border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
-  .v{font-size:38px}
+  .badge span{font-size:56px}
   .mhead{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mhead .map{grid-column:1 / -1}
-  .row{grid-template-columns:24px minmax(0,1fr)}
+  .row{grid-template-columns:26px minmax(0,1fr)}
   .row .vals,.row .pill{grid-column:2}
   .row .pill{justify-self:start}
   .phase{grid-template-columns:1fr;gap:8px}
   .why{grid-template-columns:1fr}
   .why dt{border-bottom:0;padding-bottom:0}
   .rr{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .brand span{display:none}
+  .l10{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 7px}
+  .l10 span{font-size:18px}
 }
 </style>
 
-<header class="top"><div class="topin">
-  <a class="brand" href="#visao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6" stroke="currentColor" stroke-width="2"/></svg><span>CS2 · 4GABS</span></a>
-  <nav class="tabs" aria-label="Páginas">
-    <a href="#visao" data-p="visao">Visão geral</a><a href="#graficos" data-p="graficos">Gráficos</a><a href="#partidas" data-p="partidas">Partidas</a><a href="#mapas" data-p="mapas">Mapas</a><a href="#armas" data-p="armas">Armas</a><span class="sep" aria-hidden="true"></span><a href="#evolucao" data-p="evolucao">Evolução</a><a href="#demos" data-p="demos">Demos</a><a href="#mecanica" data-p="mecanica">Mecânica</a><a href="#estilo" data-p="estilo">Estilo e pro</a><a href="#sensibilidade" data-p="sensibilidade">Sensibilidade</a><a href="#metas" data-p="metas">Metas</a><a href="#metodo" data-p="metodo">Método</a>
-  </nav>
-</div></header>
-
-<div class="layout">
-<aside class="sidecol" aria-label="Perfil">
-  <div class="card br">
-    <div class="player"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" fill="#0f1317" stroke="#262d36"/><circle cx="26" cy="26" r="11" fill="none" stroke="#f2a33a" stroke-width="2.5"/><path d="M26 8v10M26 34v10M8 26h10M34 26h10" stroke="#f2a33a" stroke-width="2.5"/></svg>
-      <div><b>4gabs</b><span>Premier · fila solo e duo</span></div></div>
-    <p class="k">Premier · Season 5</p>
-    <div class="pr"><div><b>22</b><span>Vitórias</span></div><div><b>19.146</b><span>Atual</span></div><div><b>19.505</b><span>Melhor</span></div></div>
-    <div class="bar" role="img" aria-label="19.146 de 25.000 pontos, com marca em 22.000"><i style="width:76.6%"></i><em style="left:88%"></em></div>
-    <p class="sub">Faltam <b style="color:var(--ink)">2.854</b> pontos para 22.000 (fevereiro) e <b style="color:var(--ink)">5.854</b> para 25.000 (junho). Recorde: 20.745, em maio de 2026.</p>
+<div class="shell">
+<nav class="rail" aria-label="Páginas">
+  <a class="brand" href="#visao"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 30 L12 4 H30 L22 30 Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="17" r="4.2" fill="currentColor"/></svg>
+    <span><b>4gabs</b><small>CS2 · Premier · S5</small></span></a>
+  <div class="tabs">
+    <p class="grp">Temporada · csstats</p>
+    <a href="#visao" data-p="visao">Visão geral</a><a href="#graficos" data-p="graficos">Gráficos</a><a href="#partidas" data-p="partidas">Partidas</a><a href="#mapas" data-p="mapas">Mapas</a><a href="#armas" data-p="armas">Armas</a>
+    <p class="grp">Demos · 5 analisadas</p>
+    <a href="#demos" data-p="demos">Partida a partida</a><a href="#evolucao" data-p="evolucao">Evolução</a><a href="#mecanica" data-p="mecanica">Mecânica</a><a href="#estilo" data-p="estilo">Estilo e pro</a>
+    <p class="grp">Plano</p>
+    <a href="#metas" data-p="metas">Metas</a><a href="#sensibilidade" data-p="sensibilidade">Sensibilidade</a><a href="#metodo" data-p="metodo">Método</a>
   </div>
-  <div class="card"><h3>Configuração atual</h3>
-    <dl class="kv"><dt>Sensibilidade</dt><dd>1,4 × 800 DPI</dd><dt>eDPI</dt><dd>1.120</dd><dt>Giro de 360°</dt><dd>37,1 cm</dd><dt>Mouse</dt><dd>Superlight</dd><dt>Monitor</dt><dd>OLED 180 Hz</dd><dt>Meta</dt><dd>22k fev · 25k jun</dd></dl></div>
-  <div class="card"><h3>Atualização</h3>
-    <dl class="kv"><dt>Página</dt><dd>17/12/2026</dd><dt>Partidas no csstats</dt><dd>41</dd><dt>Demos analisadas</dt><dd>5 de 7</dd></dl>
-    <div class="bar" role="img" aria-label="5 de 7 demos para a próxima análise"><i style="width:71.4%"></i></div>
-    <p class="sub">A tarefa do Windows baixa e separa as demos a cada 2 horas. Com 7 demos Premier, a análise é refeita.</p></div>
-</aside>
+  <div class="railfoot">
+    <p class="k">CS Rating</p>
+    <div class="badge" style="margin-left:4px;padding:3px 12px 2px"><span style="font-size:30px">19.146</span></div>
+    <div class="bar" role="img" aria-label="19.146 de 22.000"><i style="width:87%"></i></div>
+    <p class="sub">Faltam 2.854 para 22 mil. 5 de 7 demos para a próxima análise.</p>
+  </div>
+</nav>
 <main>
 
 <!-- ============ 01 VISÃO GERAL ============ -->
 <div class="page" id="visao">
-<header class="ph"><div class="ph-t"><span>01 //</span><h1>Visão geral</h1></div>
-  <p class="lead">Mão rápida e CT forte: você causa o primeiro dano <b>55 ms</b> antes do lobby e contribui em <b>83%</b> dos rounds de CT. Para passar do recorde (20.745) e chegar a 22 mil, o trabalho é no lado TR, no HS% e nas flashes.</p></header>
-<div class="gstat">
-  <div class="card br"><p class="k">K/D</p><p class="v">1,14</p><p class="sub">kills por morte na temporada</p></div>
-  <div class="card br"><p class="k">Rating HLTV</p><p class="v">1,20</p><p class="sub">1,0 é a média de uma partida · 1,32 nas últimas 10</p></div>
+<header class="ph"><p class="eyebrow">4gabs · Premier temporada 5 · atualizado em 17/12/2026</p><h1>Visão geral</h1></header>
+<section class="card hero">
+  <div class="hero-id">
+    <p class="k">CS Rating · Premier</p>
+    <div class="badge"><span>19.146</span></div>
+    <p class="sub">Melhor na temporada: 19.505<br>Recorde: 20.745, em maio de 2026</p>
+  </div>
+  <div class="hero-track">
+    <svg id="ov-track" viewBox="0 0 640 120" role="img" aria-label="CS Rating atual nas faixas de cor do Premier, com o recorde e as metas de 22 e 25 mil"></svg>
+    <p class="note">Faixas de cor do Premier: roxo de 15 a 19.999, rosa de 20 a 24.999, vermelho a partir de 25 mil. Faltam 2.854 pontos para 22 mil (fevereiro) e 5.854 para 25 mil (junho). Os 22 mil seriam recorde.</p>
+  </div>
+</section>
+<p class="lead">Mão rápida e CT forte: você causa o primeiro dano <b>55 ms</b> antes do lobby e contribui em <b>83%</b> dos rounds de CT. Para passar do recorde e chegar a 22 mil, o trabalho é no lado TR, no HS% e nas flashes.</p>
+<div class="card kpis">
+  <div><p class="k">Rating HLTV</p><p class="v">1,20</p><p class="sub">1,32 nas últimas 10</p></div>
+  <div><p class="k">K/D</p><p class="v">1,14</p><p class="sub">695 kills, 612 mortes</p></div>
+  <div><p class="k">ADR</p><p class="v">85</p><p class="sub">72.028 de dano em 852 rounds</p></div>
+  <div><p class="k">HS</p><p class="v">45%</p><p class="sub">313 headshots</p></div>
+  <div><p class="k">KAST</p><p class="v">71%</p><p class="sub">173 assistências</p></div>
+  <div><p class="k">Vitórias</p><p class="v">54%</p><p class="sub">22–18–1 em 41 partidas</p></div>
 </div>
-<div class="card"><p class="k">Clutch</p><p class="v">18%<small>em 1vX</small></p><div class="hbars" id="ov-clutch"></div><p class="sub">Num 1v1 a referência é cerca de 50%: o seu 83% é ponto forte. Do 1v2 para cima, a amostra é de 2 a 30 tentativas.</p></div>
-<div class="gstat">
-  <div class="card"><p class="k">Vitórias</p><p class="v">54%</p><dl class="kv"><dt>Jogadas</dt><dd>41</dd><dt>Vitórias</dt><dd>22</dd><dt>Derrotas</dt><dd>18</dd><dt>Empates</dt><dd>1</dd></dl></div>
-  <div class="card"><p class="k">HS</p><p class="v">45%</p><dl class="kv"><dt>Kills</dt><dd>695</dd><dt>Mortes</dt><dd>612</dd><dt>Assistências</dt><dd>173</dd><dt>Headshots</dt><dd>313</dd></dl></div>
-  <div class="card"><p class="k">ADR</p><p class="v">85</p><dl class="kv"><dt>KAST</dt><dd>71%</dd><dt>Dano</dt><dd>72.028</dd><dt>Rounds</dt><dd>852</dd></dl></div>
-  <div class="card"><p class="k">Entradas</p><p class="v">12%</p><p class="sub">dos rounds abertos por você com kill</p>
+<div class="grid2">
+  <div class="card"><h3>Clutch</h3><p class="v">18%<small>dos 1vX vencidos</small></p><div class="hbars" id="ov-clutch"></div>
+    <p class="note">Num 1v1 a referência é cerca de 50%: o seu 83% é ponto forte. Do 1v2 para cima, a amostra é de 2 a 30 tentativas.</p></div>
+  <div class="card"><h3>Entradas</h3><p class="v">12%<small>dos rounds abertos por você com kill</small></p>
     <div class="tbl"><table><thead><tr><th></th><th class="num">Total</th><th class="num t-tr">TR</th><th class="num t-ct">CT</th></tr></thead><tbody>
       <tr><td>Sucesso</td><td class="num">58%</td><td class="num b">51%</td><td class="num g">66%</td></tr>
-      <tr><td>Tentativas</td><td class="num">21%</td><td class="num">21%</td><td class="num">21%</td></tr></tbody></table></div></div>
+      <tr><td>Tentativas</td><td class="num">21%</td><td class="num">21%</td><td class="num">21%</td></tr></tbody></table></div>
+    <p class="note">Você tenta abrir o round tanto no TR quanto no CT, mas no TR vence 51% dessas tentativas, contra 66% no CT.</p></div>
 </div>
-<div class="card"><h3>Últimas 10 partidas</h3><div class="l10" id="ov-l10"></div><p class="note">Da mais antiga para a mais recente. Cada uma abre a partida no csstats.</p></div>
+<div class="card"><h3>Últimas 10 partidas</h3><div class="l10" id="ov-l10"></div><p class="note">Da mais antiga para a mais recente. Cada placa abre a partida no csstats.</p></div>
 <div class="grid3">
   <div class="card"><h3>Mais jogados</h3><div class="tops" id="ov-played"></div></div>
   <div class="card"><h3>Mais vitórias</h3><div class="tops" id="ov-wins"></div><p class="note">Mapas com 3 partidas ou mais.</p></div>
   <div class="card"><h3>Mais kills</h3><div class="tops" id="ov-kills"></div></div>
 </div>
+<h2>Você contra o lobby <span class="tag">5 demos Premier</span></h2>
 <div class="grid4">
-  <a class="card br mcard" href="#mecanica"><p class="k">Tempo até o dano</p><p class="v">258 ms<small>lobby 312 ms</small></p><p class="verdict g">Melhor que o lobby</p><p class="sub">o ponto forte mais firme</p></a>
-  <a class="card br mcard" href="#estilo"><p class="k">KAST no CT</p><p class="v">83%<small>lobby 71%</small></p><p class="verdict g">Melhor que o lobby</p><p class="sub">âncora que quase sempre contribui</p></a>
-  <a class="card br mcard" href="#mecanica"><p class="k">HS das kills</p><p class="v">39%<small>lobby 51%</small></p><p class="verdict b">Pior que o lobby</p><p class="sub">abaixo do lobby nas 5 demos</p></a>
-  <a class="card br mcard" href="#estilo"><p class="k">KAST no TR</p><p class="v">63%<small>lobby 70%</small></p><p class="verdict b">Pior que o lobby</p><p class="sub">o lado que mais custa rating</p></a>
+  <a class="card mcard" href="#mecanica"><p class="k">Tempo até o dano</p><p class="v">258 ms</p><p class="sub">lobby 312 ms · o ponto forte mais firme</p><p class="verdict g">Melhor que o lobby</p></a>
+  <a class="card mcard" href="#estilo"><p class="k">KAST no CT</p><p class="v">83%</p><p class="sub">lobby 71% · âncora que quase sempre contribui</p><p class="verdict g">Melhor que o lobby</p></a>
+  <a class="card mcard" href="#mecanica"><p class="k">HS das kills</p><p class="v">39%</p><p class="sub">lobby 51% · abaixo nas 5 demos</p><p class="verdict b">Pior que o lobby</p></a>
+  <a class="card mcard" href="#estilo"><p class="k">KAST no TR</p><p class="v">63%</p><p class="sub">lobby 70% · o lado que mais custa rating</p><p class="verdict b">Pior que o lobby</p></a>
 </div>
 <p class="note">Números da temporada: csstats.gg, Premier Season 5, lidos em 17/12/2026. Os quatro cartões acima vêm das 5 demos analisadas e comparam você com os outros 9 jogadores das mesmas partidas.</p>
-<div class="card track"><h3>Onde você está</h3><svg id="ov-track" viewBox="0 0 900 110" role="img" aria-label="CS Rating atual, recorde e metas numa escala de 15 a 25 mil"></svg>
-  <p class="note">Recorde: 20.745, em maio de 2026, na temporada anterior. Você também passou de 20 mil em março de 2025 (20.111). Os 22 mil seriam recorde.</p></div>
 <div class="grid2">
   <div class="card"><h3>Forma recente</h3>
     <dl class="kv" id="ov-last10"></dl>
@@ -334,11 +389,18 @@ td.me{color:var(--accent);font-weight:600}
     <li><b>O que mudou desde a análise com 3 demos:</b> o primeiro duelo e o tiro em movimento ficaram mais perto do lobby. O que se manteve nas 5 demos é o que está no plano.</li>
   </ul>
 </div>
+<div class="grid2">
+  <div class="card"><h3>Configuração atual</h3>
+    <dl class="kv"><dt>Sensibilidade</dt><dd>1,4 × 800 DPI</dd><dt>eDPI</dt><dd>1.120</dd><dt>Giro de 360°</dt><dd>37,1 cm</dd><dt>Mouse</dt><dd>Superlight</dd><dt>Monitor</dt><dd>OLED 27" 180 Hz</dd><dt>Meta</dt><dd>22 mil em fev · 25 mil em jun</dd></dl></div>
+  <div class="card"><h3>Atualização</h3>
+    <dl class="kv"><dt>Página</dt><dd>17/12/2026</dd><dt>Partidas no csstats</dt><dd>41</dd><dt>Demos analisadas</dt><dd>5 de 7</dd></dl>
+    <div class="bar" role="img" aria-label="5 de 7 demos para a próxima análise"><i style="width:71.4%"></i></div>
+    <p class="sub">A tarefa do Windows baixa e separa as demos a cada 2 horas. Com 7 demos Premier, a análise é refeita.</p></div>
+</div>
 </div>
 
 <div class="page" id="graficos" hidden>
-<header class="ph"><div class="ph-t"><span>02 //</span><h1>Gráficos</h1></div>
-  <div class="eyebrow">csstats · Premier temporada 5 · lido em 17/12/2026</div></header>
+<header class="ph"><p class="eyebrow">csstats · Premier temporada 5 · lido em 17/12/2026</p><h1>Gráficos</h1></header>
 <section id="temporada">
   <h2>Temporada <span class="tag">csstats · Premier temporada 5</span></h2>
   <p class="find">O CS Rating subiu de <b>16.455</b> para <b>19.505</b> em um mês e parou perto de 19,1 mil nas últimas 6 partidas. O rating HLTV por partida <b>não caiu</b> com a subida, ao contrário do que costuma acontecer.</p>
@@ -375,8 +437,7 @@ td.me{color:var(--accent);font-weight:600}
 
 <!-- ============ 03 PARTIDAS ============ -->
 <div class="page" id="partidas" hidden>
-<header class="ph"><div class="ph-t"><span>03 //</span><h1>Últimas partidas</h1></div>
-  <div class="eyebrow">csstats · Premier temporada 5 · lido em 17/12/2026 · nenhuma partida nova desde 15/12</div>
+<header class="ph"><p class="eyebrow">csstats · Premier temporada 5 · lido em 17/12/2026 · nenhuma partida nova desde 15/12</p><h1>Últimas partidas</h1>
   <p class="lead">Nas últimas 10: <b>7 vitórias e 3 derrotas</b>, +1.388 pontos, rating 1,32 e ADR 86. As partidas com demo analisada abrem o detalhe contra o lobby.</p>
 </header>
 <div class="filters" role="group" aria-label="Filtrar partidas">
@@ -394,7 +455,7 @@ td.me{color:var(--accent);font-weight:600}
 
 <!-- ============ 04 MAPAS ============ -->
 <div class="page" id="mapas" hidden>
-<header class="ph"><div class="ph-t"><span>04 //</span><h1>Mapas</h1></div>
+<header class="ph"><h1>Mapas</h1>
   <p class="lead">Inferno e Cache são os mais jogados e ficam acima de 50% de vitórias. <b>Mirage</b> (43%, rating 0,94) e <b>Dust2</b> (33%) são os piores, com 6 a 7 partidas cada.</p></header>
 <div class="card"><h3>Vitórias por mapa</h3><div class="hbars" id="mp-bars"></div>
   <p class="note">Verde: 50% ou mais. Anubis (3 de 3) e Nuke (2 de 3) têm poucas partidas para dizer muito.</p></div>
@@ -406,7 +467,7 @@ td.me{color:var(--accent);font-weight:600}
 
 
 <div class="page" id="armas" hidden>
-<header class="ph"><div class="ph-t"><span>05 //</span><h1>Armas</h1></div>
+<header class="ph"><h1>Armas</h1>
   <p class="lead">AK e AWP somam <b>54%</b> das suas kills. Nas demos, com AWP você rendeu menos do que com rifle (ADR 76 contra 87), mas são só 15 rounds de AWP.</p></header>
 <div class="card"><h3>Armas mais usadas na temporada</h3><div class="tbl"><table><thead><tr><th>Arma</th><th class="num">Kills</th><th class="num">Das suas kills</th><th class="num">HS</th><th class="num">Precisão</th></tr></thead><tbody id="t-arm"></tbody></table></div>
   <p class="note">csstats, Premier temporada 5. Precisão: tiros que acertaram alguém.</p></div>
@@ -439,8 +500,7 @@ td.me{color:var(--accent);font-weight:600}
 
 <!-- ============ 06 EVOLUÇÃO ============ -->
 <div class="page" id="evolucao" hidden>
-<header class="ph"><div class="ph-t"><span>06 //</span><h1>Evolução</h1></div>
-  <div class="eyebrow">csstats · 261 partidas Premier desde nov/2023 · temporada 5 em detalhe</div>
+<header class="ph"><p class="eyebrow">csstats · 261 partidas Premier desde nov/2023 · temporada 5 em detalhe</p><h1>Evolução</h1>
   <p class="lead">Na temporada o rating HLTV subiu de <b>1,06</b> para <b>1,32</b> (média das últimas 10 partidas) e o ADR de 78 para 86. No mesmo tempo, o HS% das kills caiu de <b>56%</b> para <b>39%</b>.</p>
 </header>
 <div class="box chart"><h3>CS Rating no fim de cada mês</h3><svg id="ev-cs" viewBox="0 0 900 270" role="img" aria-label="CS Rating no fim de cada mês desde novembro de 2023"></svg>
@@ -463,7 +523,7 @@ td.me{color:var(--accent);font-weight:600}
 
 
 <div class="page" id="demos" hidden>
-<header class="ph"><div class="ph-t"><span>07 //</span><h1>Partida a partida, pelas demos</h1></div>
+<header class="ph"><h1>Partida a partida</h1>
   <p class="lead">Escolha uma partida para ver round a round o que decidiu o placar: lados, pistols, primeiro kill, economia, sequências e os seus rounds.</p></header>
 <div class="dpick" id="d-pick" role="group" aria-label="Escolher partida"></div>
 <div id="d-det" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -471,8 +531,7 @@ td.me{color:var(--accent);font-weight:600}
 </div>
 
 <div class="page" id="mecanica" hidden>
-<header class="ph"><div class="ph-t"><span>08 //</span><h1>Mecânica</h1></div>
-  <div class="eyebrow">5 demos Premier · 108 rounds · lobby = os outros 9 jogadores das mesmas partidas</div></header>
+<header class="ph"><p class="eyebrow">5 demos Premier · 108 rounds · lobby = os outros 9 jogadores das mesmas partidas</p><h1>Mecânica</h1></header>
 <section id="lobby">
   <h2>Melhor e pior que o lobby <span class="tag">5 demos · 108 rounds · ordem de impacto</span></h2>
   <p class="note">Lobby = os outros 9 jogadores das mesmas partidas. A barra é o seu intervalo de confiança de 90% (bootstrap por round), o ponto é o seu valor e o traço vertical é o lobby. "Demos" diz em quantas das 5 partidas você ficou do mesmo lado do lobby. Forte = o intervalo da diferença não cruza o zero e o resultado se mantém tirando qualquer demo. Provável = maioria das demos na mesma direção, mas o intervalo cruza o zero. Fraco = pouca amostra ou direção instável.</p>
@@ -523,7 +582,7 @@ td.me{color:var(--accent);font-weight:600}
 </div>
 
 <div class="page" id="estilo" hidden>
-<header class="ph"><div class="ph-t"><span>09 //</span><h1>Estilo e pro</h1></div></header>
+<header class="ph"><h1>Estilo e pro</h1></header>
 <section id="estilo-jogo">
   <h2>Estilo de jogo</h2>
   <p class="find">Âncora paciente no CT, que entra junto do time no TR e pega AWP em parte dos rounds.</p>
@@ -624,7 +683,7 @@ td.me{color:var(--accent);font-weight:600}
 </div>
 
 <div class="page" id="sensibilidade" hidden>
-<header class="ph"><div class="ph-t"><span>10 //</span><h1>Sensibilidade</h1></div></header>
+<header class="ph"><h1>Sensibilidade</h1></header>
 <section>
   <p class="find">Com eDPI de <b>1.120</b>, um giro de 360° pede <b>37,1 cm</b> de mouse. A mediana dos profissionais é 800.</p>
   <p>Os seus dados não pedem mudança: você é mais rápido que o lobby para causar dano, e a mira chega no mesmo lugar que a dele. O HS% baixo vem mais de onde a mira está na altura (corpo) e do tiro andando do que da sensibilidade. Não mexa nela antes de corrigir o contra-strafe e a altura da mira.</p>
@@ -642,8 +701,7 @@ td.me{color:var(--accent);font-weight:600}
 </div>
 
 <div class="page" id="metas" hidden>
-<header class="ph"><div class="ph-t"><span>11 //</span><h1>Metas</h1></div>
-  <div class="eyebrow">19.146 → 25.000 · até 1 jun 2027</div></header>
+<header class="ph"><p class="eyebrow">19.146 → 25.000 · até 1 jun 2027</p><h1>Metas</h1></header>
 <section id="plano">
   <p class="find">22 mil até fevereiro, 25 mil até junho.</p>
   <div class="box"><div class="tbl"><table><thead><tr><th>Indicador</th><th class="num">Hoje</th><th class="num">Meta para 22k</th><th class="num">Meta para 25k</th><th>Unidade</th><th>Onde medir</th></tr></thead><tbody id="t-metas"></tbody></table></div></div>
@@ -662,7 +720,7 @@ td.me{color:var(--accent);font-weight:600}
 </div>
 
 <div class="page" id="metodo" hidden>
-<header class="ph"><div class="ph-t"><span>12 //</span><h1>Como foi medido</h1></div></header>
+<header class="ph"><h1>Como foi medido</h1></header>
 <section>
   <ul class="list note" style="max-width:80ch">
     <li><b>Demos:</b> 5 partidas Premier (Nuke 13:4 e 13:9, Cache 10:13 e 13:10, Inferno 10:13), 108 rounds seus. As 2 partidas de Competitivo com amigos ficaram fora.</li>
@@ -747,7 +805,7 @@ const PHASES=[
 
 const fmtN=(v,d=0)=>typeof v==="number"?v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}):v;
 const F={pct:v=>Math.round(v*100)+"%",n2:v=>fmtN(v,2),n1:v=>fmtN(v,1),n0:v=>fmtN(v,0),ms:v=>fmtN(v,0)+" ms"};
-const MONO="Inter, system-ui, sans-serif";
+const MONO="JetBrains Mono, ui-monospace, monospace";
 const txt=(x,y,s,a="start",c="var(--muted)",sz=11)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" fill="${c}" font-family="${MONO}">${s}</text>`;
 
 function rows(id,list,isBetter){
@@ -873,12 +931,13 @@ const pill=c=>`<span class="pill ${c}">${{forte:"forte",provavel:"provável",fra
 
 // --- visão geral
 (function(){
-  const W=900,a=15000,b=25000,x=v=>30+(v-a)/(b-a)*(W-60),Y=56;
-  let g=`<rect x="${x(a)}" y="${Y-5}" width="${x(b)-x(a)}" height="10" rx="5" fill="var(--line)"/><rect x="${x(a)}" y="${Y-5}" width="${x(19146)-x(a)}" height="10" rx="5" fill="var(--accent)"/>`;
-  for(let v=15000;v<=25000;v+=2000)g+=txt(x(v),Y+30,fmtN(v/1000)+" mil","middle","var(--muted)",14);
-  g+=`<line x1="${x(20745)}" x2="${x(20745)}" y1="${Y-9}" y2="${Y+9}" stroke="var(--muted)" stroke-width="2.5"/>`+txt(x(20745),Y+48,"recorde 20.745","middle","var(--muted)",14);
-  [[22000,"22.000 · fev"],[25000,"25.000 · jun"]].forEach(([v,t],i)=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${Y-12}" y2="${Y+12}" stroke="var(--ink)" stroke-width="2"/>`+txt(x(v),Y-20,t,i?"end":"middle","var(--ink)",15));
-  g+=`<circle cx="${x(19146)}" cy="${Y}" r="9" fill="var(--accent)" stroke="var(--panel)" stroke-width="3"/>`+txt(x(19146),Y-20,"hoje 19.146","middle","var(--accent)",16);
+  const W=640,a=15000,b=26000,x=v=>14+(v-a)/(b-a)*(W-28),Y=60,hh=14,now=19146;
+  let g=[[15000,20000,"var(--accent)"],[20000,25000,"var(--tier2)"],[25000,26000,"var(--tier3)"]].map(([p,q,c])=>`<rect x="${x(p)}" y="${Y-hh/2}" width="${x(q)-x(p)-2}" height="${hh}" fill="${c}" opacity=".2"/>`).join("");
+  g+=`<rect x="${x(a)}" y="${Y-hh/2}" width="${x(now)-x(a)}" height="${hh}" fill="var(--accent)"/>`;
+  [15000,20000,25000].forEach(v=>g+=txt(x(v),Y+26,fmtN(v/1000)+" mil","start","var(--muted)",11));
+  g+=`<line x1="${x(20745)}" x2="${x(20745)}" y1="${Y-hh/2-3}" y2="${Y+hh/2+3}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 2"/>`+txt(x(20745),Y+44,"recorde 20.745","middle","var(--muted)",11);
+  [[22000,"22 mil · fev"],[25000,"25 mil · jun"]].forEach(([v,t])=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${Y-hh/2-8}" y2="${Y+hh/2}" stroke="var(--ink)" stroke-width="2"/>`+txt(x(v),Y-hh/2-13,t,"middle","var(--ink)",12));
+  g+=`<path d="M${x(now)} ${Y-hh/2-2} l-7 -10 h14 z" fill="var(--accent)"/>`+txt(x(now),Y-hh/2-17,"hoje 19.146","middle","var(--accent)",12);
   document.getElementById("ov-track").innerHTML=g;
   const L=MATCHES.slice(-10);
   const K=L.reduce((s,m)=>s+m[6],0),D=L.reduce((s,m)=>s+m[7],0),hs=L.reduce((s,m)=>s+m[6]*m[9],0)/K,pts=L.reduce((s,m)=>s+(m[5]-m[4]),0);
@@ -1031,7 +1090,7 @@ const DORDER=[549642512,549672844,549239253,547661645,547714535];
     const R=x.rounds,groups=[];
     for(let a=0;a<R.length;a+=12)groups.push(R.slice(a,a+12));
     return groups.map(g=>`<div class="rrow"><p class="k">Vocês de ${g[0][1]} · a partir do round ${g[0][0]}</p><div class="rr">${g.map(r=>{const star=r[6]&&r[2]?"★":"";
-      return `<button type="button" class="${r[2]?"w":"l"}" data-r="${r[0]}" aria-pressed="false" aria-label="Round ${r[0]}, ${r[2]?"vitória":"derrota"}, ${r[3]} kills"><span class="n">${r[0]}</span><span class="r">${r[2]?"V":"D"}</span><span class="kk">${r[3]?r[3]+"K":""}${star}</span></button>`}).join("")}</div></div>`).join("");
+      return `<button type="button" class="${r[2]?"w":"l"} ${r[1]==="CT"?"ct":"tr"}${r[8]==="pistol"?" p":""}" data-r="${r[0]}" aria-pressed="false" aria-label="Round ${r[0]}, ${r[1]}, ${r[2]?"vitória":"derrota"}, ${r[3]} kills"><span class="n">${r[0]}</span><span class="r">${r[2]?"V":"D"}</span><span class="kk">${"<i></i>".repeat(r[3])}${star}</span><span class="eq" style="width:${Math.min(100,Math.round(r[7]/60))}%"></span></button>`}).join("")}</div></div>`).join("");
   }
   function rinfo(x,n){
     const r=x.rounds.find(r=>r[0]===n);if(!r)return "";
@@ -1058,7 +1117,7 @@ const DORDER=[549642512,549672844,549239253,547661645,547714535];
       <div class="card"><h3>O que decidiu o placar</h3><dl class="why">${why(x,d).map(([k,t])=>`<dt>${k}</dt><dd>${t}</dd>`).join("")}</dl></div>
       <div class="card"><h3>Round a round</h3>${strip(x)}
         <div class="rinfo" id="d-rinfo" aria-live="polite">Passe o mouse ou toque num round para ver a compra, o primeiro kill e o que você fez.</div>
-        <p class="note">V: round vencido; D: perdido. Embaixo, suas kills no round; ★ marca clutch ganho.</p></div>
+        <p class="note">Cor: o lado em que vocês jogaram o round, cheia quando vocês venceram. Pontos: suas kills; ★: clutch ganho; P: pistol; barra embaixo: seu equipamento (cheia = 6.000).</p></div>
       <div class="grid2">
         <div class="card"><h3>Rounds vencidos por tipo de compra</h3><div class="tbl"><table><thead><tr><th></th><th class="num">Pistol</th><th class="num">Eco</th><th class="num">Forçada</th><th class="num">Completa</th></tr></thead><tbody><tr><td>Vocês</td>${buy("nos")}</tr><tr><td>Adversário</td>${buy("eles")}</tr></tbody></table></div>
           <p class="note">Cada célula: rounds vencidos por aquele time com aquele tipo de compra.</p></div>
