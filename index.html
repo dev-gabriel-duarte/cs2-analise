@@ -337,6 +337,16 @@ th .wbox{width:auto;margin-right:6px}
 .hl .what p{margin:0;font-size:13.5px;color:var(--muted)}
 .hl code{font-family:var(--f-mono);font-size:11.5px;background:var(--well);border-radius:3px;padding:4px 8px;user-select:all;white-space:nowrap;justify-self:end}
 @media (max-width:640px){.hl{grid-template-columns:66px minmax(0,1fr)}.hl code{grid-column:2;justify-self:start}}
+.es{display:grid;grid-template-columns:92px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:13.5px}
+.es b{font-family:var(--f-disp);font-size:20px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.es .t{position:relative;height:14px;background:var(--well);border-radius:2px}
+.es .t i{position:absolute;top:3px;bottom:3px;left:0;background:var(--accent);border-radius:2px}
+.es .t u{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.22;border-radius:2px}
+.es .t s,.es .t em{position:absolute;top:-3px;bottom:-3px;margin-left:-1.5px;width:3px}
+.es .t s{background:var(--ink)}
+.es .t em{width:0;border-left:2px dotted var(--muted)}
+.legend i.es-lp{width:3px;height:14px;background:var(--ink)}
+.legend i.es-lm{width:0;height:14px;border-left:2px dotted var(--muted);background:none}
 </style>
 
 <div class="shell">
@@ -416,7 +426,7 @@ th .wbox{width:auto;margin-right:6px}
 <div class="grid3">
   <div class="side ct"><h3 class="t-ct">CT · âncora</h3><p>ADR de 92 (lobby 80), KAST de 76% (lobby 71%) e sobrevive a 36% dos rounds (lobby 29%). Entra pouco no primeiro duelo, morre tarde e joga o retake.</p></div>
   <div class="side tr"><h3 class="t-tr">TR · primeiro contato</h3><p>Entra cedo e junto do time, e rende mais que o lobby: K/D 1,13, ADR 90 (lobby 75), KAST 72% (lobby 68%).</p></div>
-  <div class="side rz"><h3>Parecidos e rivais</h3><p>Profissional mais parecido: <b>b1t</b> (âncora no CT, entry no TR). Contra o <b style="color:var(--rz)">renz0rd</b>: ele mira melhor, você corrige um pouco mais rápido.</p></div>
+  <div class="side rz"><h3>Parecidos e rivais</h3><p>Profissional mais parecido: <b>MATYS</b>, da G2. No CT você lembra o faveN e o b1t; no TR, o Brollan e o NertZ. Veja em <a href="#estilo">Estilo e pro</a>. Contra o <b style="color:var(--rz)">renz0rd</b>: ele mira melhor, você corrige um pouco mais rápido.</p></div>
 </div>
 <div class="summary">
   <div class="eyebrow">Em uma leitura</div>
@@ -648,30 +658,28 @@ th .wbox{width:auto;margin-right:6px}
 <div class="page" id="estilo" hidden>
 <header class="ph"><h1>Estilo e pro</h1></header>
 <section id="estilo-jogo">
-  <h2>Estilo de jogo</h2>
-  <p class="find">Âncora paciente no CT e jogador de abertura no TR, com o rifle rendendo mais que a AWP.</p>
+  <h2>Estilo de jogo <span class="tag">21 demos · 209 rounds de CT e 204 de TR</span></h2>
+  <p class="find">No CT você é o <b>âncora que troca e fica vivo</b>. No TR, é quem <b>abre o round</b>. E pega a AWP de vez em quando, um meio-termo que quase não existe entre os profissionais.</p>
+  <div class="tags"><span class="tg ct">CT âncora</span><span class="tg ct">CT de troca</span><span class="tg tr">TR abridor</span><span class="tg">Rifler com AWP ocasional</span><span class="tg">Clutch 1v1</span><span class="tg">Pouca granada no TR</span></div>
   <div class="cols">
     <div class="side ct">
-      <h3 class="t-ct">CT · âncora que sobrevive</h3>
-      <p>Você está menos no primeiro duelo (16% dos rounds, lobby 21%), morre um pouco mais tarde (40 s, lobby 36 s) e com o colega mais próximo a 762 u (lobby 810 u). Tem ADR de 92, KAST de 76% e sobrevive a 36% dos rounds: segura o bomb site e joga o retake ou o fim do round.</p>
+      <h3 class="t-ct">CT · segura, troca e sobrevive</h3>
+      <p>Entra pouco no primeiro duelo (16% dos rounds, lobby 20%), mas aparece quando um colega cai: 0,29 chance de troca por round (lobby 0,21). <b>40%</b> das suas kills são em inimigos que um colega já tinha ferido (lobby 28%). Fica vivo 53 s por round (lobby 48 s) e sobrevive a 36% dos rounds.</p>
     </div>
     <div class="side tr">
-      <h3 class="t-tr">TR · entra cedo, junto do time</h3>
-      <p>Você está mais no primeiro duelo (28% dos rounds, lobby 19%), morre um pouco antes do lobby (34 s contra 36 s) e perto do time (501 u, lobby 538 u). O rendimento passa o do lobby: K/D 1,13, ADR 90 (lobby 75) e KAST 72%. No primeiro duelo, 29 vencidos e 29 perdidos.</p>
+      <h3 class="t-tr">TR · abre o round e joga colado</h3>
+      <p>Está no primeiro duelo em <b>28%</b> dos rounds (lobby 19%): 29 vencidos e 29 perdidos. Mata quem está atirando num colega quase o dobro do lobby (0,14 contra 0,08 por round) e dá mais assistências (0,28 contra 0,22). O preço: em só 51% dos plants você ainda está vivo (lobby 63%).</p>
     </div>
   </div>
+  <div class="box"><h3>Seus seis atributos de estilo, na escala de 0 a 100 do HLTV</h3>
+    <div class="filters" id="es-pick" role="group" aria-label="Profissional para comparar"></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>você (a faixa clara é a margem)</span><span><i class="es-lp"></i><span id="es-nome"></span></span><span><i class="es-lm"></i>média dos 135 profissionais</span></div>
+    <div class="cols" id="es-bars"></div>
+    <p class="note">As notas dizem <b>como</b> alguém joga, não se joga bem: abertura 75 quer dizer que você procura o primeiro duelo, não que o vence. As suas são estimativas minhas, com as definições do HLTV e corrigidas pelo ritmo do seu lobby. A nota de Sniper é a menos certa, porque o uso da AWP muda muito de uma partida para outra.</p></div>
   <div class="cols">
-    <div class="box"><h3>Perfil</h3>
-      <div class="tags"><span class="tg">Rifler + AWP</span><span class="tg ct">CT âncora</span><span class="tg tr">TR primeiro contato</span><span class="tg">Mão rápida</span><span class="tg">Clutch 1v1</span></div>
-      <ul class="list">
-        <li><b>Rifler que também joga de AWP:</b> a AK responde por 34% das suas kills na temporada e a AWP por 19%. Nas demos você teve AWP em 13% dos rounds (lobby 6%).</li>
-        <li><b>Mão rápida na pistola e na AWP:</b> 266 ms até o dano, contra 297 ms do lobby. Com pistola, 242 contra 328 ms; com AWP e Scout, 203 contra 250 ms. Com rifle, igual ao lobby (297 ms).</li>
-        <li><b>Mira no corpo, melhorando:</b> 45% das kills com HS nas demos (lobby 48%) e 46% na temporada. No TR são 55%; no CT, 38%.</li>
-        <li><b>Granada no nível do lobby:</b> 1,39 por round (lobby 1,47), 0,60 inimigo cego por flash (lobby 0,66) e 3,7 de dano por round (lobby 4,0). A HE é o ponto bom: 11,3 de dano cada, contra 9,4.</li>
-        <li><b>Fim de round:</b> 82% dos 1v1 e 21% dos 1v2 vencidos na temporada.</li>
-      </ul></div>
+    <div class="box"><h3>O que mais te separa do lobby</h3><div class="tbl"><table><thead><tr><th>Hábito</th><th></th><th class="num">Você</th><th class="num">Lobby</th></tr></thead><tbody id="es-hab"></tbody></table></div>
+      <p class="note">Só entram diferenças que se mantêm quando as partidas são sorteadas de novo (intervalo de 90%).</p></div>
     <div class="box"><h3>CT e TR, lado a lado</h3><div class="tbl"><table><thead><tr><th></th><th class="num t-ct">CT</th><th class="num t-tr">TR</th></tr></thead><tbody>
-      <tr><td>Rounds analisados</td><td class="num">209</td><td class="num">204</td></tr>
       <tr><td>K/D</td><td class="num">1,47</td><td class="num">1,13</td></tr>
       <tr><td>Dano por round (lobby)</td><td class="num">92 (80)</td><td class="num">90 (75)</td></tr>
       <tr><td>KAST (lobby)</td><td class="num">76% (71%)</td><td class="num">72% (68%)</td></tr>
@@ -685,28 +693,48 @@ th .wbox{width:auto;margin-right:6px}
       <tr><td>Sobrevive ao round (lobby)</td><td class="num">36% (29%)</td><td class="num">28% (26%)</td></tr>
     </tbody></table></div></div>
   </div>
+  <div class="box"><h3>Seu estilo muda com o mapa</h3><div class="tbl"><table><thead><tr><th>Mapa</th><th class="num t-ct">CT: rounds</th><th class="num t-ct">ADR (lobby)</th><th class="num t-ct">K–D</th><th class="t-ct">Onde mais está aos 20 s</th><th class="num t-tr">TR: rounds</th><th class="num t-tr">ADR (lobby)</th><th class="num t-tr">K–D</th><th class="num t-tr">No 1º duelo</th></tr></thead><tbody id="es-mapas"></tbody></table></div>
+    <p><b>Cache e Mirage</b> são os seus mapas mais completos: ADR de 97 a 113 nos dois lados. Na <b>Dust2</b> você é forte no TR (109) e apagado no CT (59). Na <b>Inferno</b> é o contrário: 97 no CT e 44 no TR.</p>
+    <p class="note">Só Mirage e Cache têm mais de 40 rounds de cada lado; nos outros, duas ou três partidas ainda decidem o número. Os lugares usam o nome que o jogo registra.</p></div>
+  <div class="box"><h3>Armas, granadas e fim de round</h3>
+    <ul class="list">
+      <li><b>Rifler que às vezes joga de AWP:</b> a AK responde por 34% das suas kills na temporada e a AWP por 19%. Você começa 14% dos rounds com AWP ou Scout (lobby 8%).</li>
+      <li><b>Mão rápida na pistola e na AWP:</b> com pistola, 242 ms até o dano contra 328 ms do lobby; com AWP e Scout, 203 contra 250 ms. Com rifle, igual ao lobby (297 ms).</li>
+      <li><b>Mira no corpo, melhorando:</b> 45% das kills com HS nas demos (lobby 48%) e 46% na temporada.</li>
+      <li><b>Granadas só de um lado:</b> no CT você joga mais molotov que o lobby (0,44 contra 0,35 por round). No TR joga menos de tudo: smoke 0,36 contra 0,45, molotov 0,20 contra 0,26 e metade das HE (0,15 contra 0,30).</li>
+      <li><b>Fim de round:</b> 82% dos 1v1 e 21% dos 1v2 vencidos na temporada.</li>
+    </ul></div>
 </section>
 <section id="pro">
-  <h2>Profissional mais parecido</h2>
-  <p class="find">b1t, da Natus Vincere: âncora no CT e jogador de abertura no TR.</p>
-  <div class="cols">
-    <div class="box"><h3>b1t</h3>
-      <div class="tags"><span class="tg ct">Âncora</span><span class="tg tr">Entry</span><span class="tg">Rifler</span></div>
-      <ul class="list">
-        <li>O <a href="https://blast.tv/article/cs2-anchor-guide" target="_blank" rel="noopener">guia de âncoras da BLAST</a> o lista entre os melhores âncoras do CS2.</li>
-        <li>O <a href="https://critfeed.com/cs2-roles/" target="_blank" rel="noopener">guia de funções da Critfeed</a> o põe no grupo de entries e estrelas.</li>
-        <li>Para estudar: <a href="https://www.youtube.com/watch?v=HNmCKrKYV-I" target="_blank" rel="noopener">zorlaK analisa o PoV do b1t no CT da Train</a> (em português).</li>
-        <li>Sensibilidade: eDPI 660, cerca de 63 cm por giro de 360° (<a href="https://steamdb.com/en/tools/cs2-pro-settings/b1t" target="_blank" rel="noopener">steamdb</a>).</li>
-      </ul></div>
-    <div class="box"><h3>Onde você difere</h3>
-      <ul class="list">
-        <li><b>AWP:</b> o b1t não joga de AWP. A sua parte de AWP (19% das kills) não tem paralelo nele.</li>
-        <li><b>HS%:</b> ele é conhecido pelo tiro na cabeça. Você ainda está um pouco abaixo do lobby: é o ponto a copiar.</li>
-        <li><b>Time:</b> o âncora dele joga com rotação combinada. Na fila solo, segurar sozinho dá certo no CT (o seu KAST de 76% mostra isso), mas pede comunicação para o retake.</li>
-        <li><b>O que estudar:</b> no CT, onde ele fica e quando desiste do bomb site. No TR, como ele entra no primeiro contato colado num colega.</li>
-      </ul>
-      <p class="note">Não consegui abrir o Liquipedia nem a HLTV, que bloqueiam acesso automático. A comparação é por função publicada, não pelas mesmas métricas medidas aqui.</p></div>
+  <h2>Profissionais mais parecidos <span class="tag">135 comparados · HLTV, jun a dez/2026</span></h2>
+  <p class="find">No conjunto, o <b>MATYS</b>, da G2, com o <b>tN1R</b>, da Spirit, quase empatado. Só no CT, você lembra o <b>faveN</b> e o <b>b1t</b>. Só no TR, o <b>Brollan</b> e o <b>NertZ</b>.</p>
+  <div class="grid3">
+    <div class="box"><p class="k">Conjunto</p><h3>MATYS · G2</h3><p class="v">89%<small>semelhança</small></p>
+      <p>Rifler sem extremos: entrada 55 no CT e 54 no TR, perto das suas 47 e 48. No CT vocês abrem pouco e ficam para o fim do round. No TR ele troca mais que você e abre menos.</p>
+      <p class="note"><a href="https://www.hltv.org/stats/players/21062/matys" target="_blank" rel="noopener">Perfil no HLTV</a></p></div>
+    <div class="side ct"><p class="k">Só no CT</p><h3 class="t-ct">faveN · BIG, e b1t · NAVI</h3><p class="v">94%<small>e 92%</small></p>
+      <p>Os dois são âncoras de troca: pouca abertura (24 e 39, você 33) e troca alta (63 e 64, você 65). O faveN também fica vivo como você: fim de round 64, você 65.</p>
+      <p class="note">Para estudar: <a href="https://www.youtube.com/watch?v=HNmCKrKYV-I" target="_blank" rel="noopener">zorlaK analisa o PoV do b1t no CT da Train</a>.</p></div>
+    <div class="side tr"><p class="k">Só no TR</p><h3 class="t-tr">Brollan · HEROIC, e NertZ · G2</h3><p class="v">89%<small>e 90%</small></p>
+      <p>Riflers que procuram o primeiro duelo: abertura 72 e 79, você 75. E, como você, não costumam sobrar para o fim do round: 41 e 40, você 38.</p>
+      <p class="note">Perfis: <a href="https://www.hltv.org/stats/players/13666/brollan" target="_blank" rel="noopener">Brollan</a> e <a href="https://www.hltv.org/stats/players/9436/nertz" target="_blank" rel="noopener">NertZ</a>.</p></div>
   </div>
+  <div class="cols">
+    <div class="box"><h3>Os 8 mais parecidos no conjunto</h3><div class="tbl"><table><thead><tr><th>Jogador</th><th class="num">Conjunto</th><th class="num t-ct">CT</th><th class="num t-tr">TR</th><th class="num">Firmeza</th></tr></thead><tbody id="es-top"></tbody></table></div>
+      <p class="note">A ordem junta dois métodos; a porcentagem é só a do segundo, o do HLTV. Firmeza: em quantas de 4.000 simulações, sorteando as suas partidas de novo, ele fica entre os 10 mais parecidos. MATYS, tN1R e susp são os nomes firmes; os outros podem mudar com mais demos.</p></div>
+    <div class="box"><h3>Onde você não parece com nenhum deles</h3>
+      <ul class="list">
+        <li><b>A AWP de meio período:</b> você começa 15% dos rounds de CT com AWP ou Scout. Entre os 135, os riflers ficam abaixo de 10% e os AWPers acima de 54%: não há ninguém no meio.</li>
+        <li><b>Dois jogadores num só:</b> no TR a sua abertura é 75 e no CT é 33. O MATYS também muda de lado para lado (58 e 21), mas o b1t não (38 e 39). Por isso ele deixou de ser o seu parecido no geral.</li>
+      </ul>
+      <h3>O que copiar</h3>
+      <ul class="list">
+        <li><b>TR, de quem abre como você:</b> gaste a granada antes do primeiro duelo. Você abre muito mais que o lobby e joga menos smoke, molotov e HE que ele.</li>
+        <li><b>TR, do MATYS:</b> em alguns rounds, chegar logo atrás de quem abre em vez de abrir. Ele troca mais que você (66 contra 58) e abre menos (58 contra 75).</li>
+        <li><b>CT, do b1t:</b> a flash. A sua cega 0,48 inimigo no CT, contra 0,72 do lobby, mesmo você jogando mais flashes.</li>
+      </ul></div>
+  </div>
+  <p class="note">A comparação é de estilo, não de nível. Os números dos profissionais são do HLTV: partidas contra times do top 30 de 25/06 a 25/12/2026, com 40 mapas ou mais. A lista muda se eles trocarem de função ou de time. Antes desta versão o parecido era o b1t, escolhido por função publicada em guias, sem medir.</p>
 </section>
 <section id="renz0rd">
   <h2>Comparativo com o renz0rd <span class="tag">base: página dele de 15/12/2026</span></h2>
@@ -725,7 +753,7 @@ th .wbox{width:auto;margin-right:6px}
       <tr><td>Onde a curva cruza 1,00</td><td class="num">não cruza (31 partidas)</td><td class="num rz">~18.700 (35 partidas)</td></tr>
       <tr><td>Melhor mapa</td><td class="num">Inferno · Anubis · Cache</td><td class="num rz">Dust2 · Mirage</td></tr>
       <tr><td>Arma principal</td><td class="num">AK 34% · AWP 19%</td><td class="num rz">AK 36% · AWP 7%</td></tr>
-      <tr><td>Profissional parecido</td><td class="num">b1t</td><td class="num rz">KSCERATO</td></tr>
+      <tr><td>Profissional parecido</td><td class="num">MATYS</td><td class="num rz">KSCERATO</td></tr>
       <tr><td>eDPI</td><td class="num">1.120</td><td class="num rz">1.424 (teste 1.072)</td></tr>
     </tbody></table></div></div>
     <div class="box"><h3>Estilo</h3><div class="tbl"><table><thead><tr><th></th><th>Você</th><th class="rz">renz0rd</th></tr></thead><tbody>
@@ -798,13 +826,14 @@ th .wbox{width:auto;margin-right:6px}
     <li><b>Código novo</b> (pasta extra/ do kit): economia, AWP, clutch, KAST, trocas, aberturas por lado, intervalos de confiança (bootstrap por round), o teste tirando uma demo de cada vez, tempo até o dano por faixa, distância e partida, e o teto. Os K, D, ADR, placar e clutches batem com o csstats.</li>
     <li><b>Definições:</b> duelo começa no primeiro dano de arma sem dano entre os dois nos 2 s anteriores. Tempo até o dano vai do avistamento até o primeiro dano, entre 47 ms e 1,5 s. Duelo que vira kill = o inimigo morre em até 3 s sem te matar. Morte trocada = o matador morre para o seu time em até 5 s. Tiro em movimento = primeiro tiro de rifle de uma rajada acima de 80 u/s. Lado ou costas = o inimigo olhava a mais de 30° da sua direção ao ser avistado.</li>
     <li><b>Highlights:</b> cada round recebe pontos por multi-kill (3K = 3, 4K = 6, ace = 10), clutch vencido com kill sua depois de ficar sozinho (1v1 = 3, 1v2 = 4, 1v3 = 7), kill através de smoke ou parede (1,5 cada), sem mira (3), cego ou no ar (2), HS a 30 m ou mais (1) e kills em sequência rápida. Entra o round com 3 pontos ou mais; quando a partida não tem nenhum, entra o melhor dela. Os multi-kills foram conferidos com o csstats. O critério não vê a beleza da jogada, só o que a demo registra.</li>
-    <li><b>Fontes:</b> csstats.gg (Premier temporada 5, lido em 25/12/2026), demos lidas com demoparser2, distribuição do Premier em turbosmurfs e metabot, sensibilidade dos profissionais em turbosmurfs e steamdb.</li>
+    <li><b>Profissional parecido:</b> medi nas demos as métricas dos seis atributos do HLTV (entrada, troca, abertura, fim de round, sniper e utilitária), por lado, e comparei com 135 profissionais. Como o Premier tem outro ritmo, cada número seu entra como a razão para o lobby, aplicada à média dos profissionais; só os rounds com sniper entram direto. Diferenças com pouca amostra são encolhidas. A lista junta dois métodos: a distância nas métricas e a do HLTV, que é a diferença média entre as notas dos dois lados. A minha estimativa das notas explica de 94% a 99% da variação das notas publicadas. Testei o método no b1t: 5 dos 10 parecidos que o HLTV mostra para ele também saíram entre os meus 10.</li>
+    <li><b>Fontes:</b> csstats.gg (Premier temporada 5, lido em 25/12/2026), demos lidas com demoparser2, distribuição do Premier em turbosmurfs e metabot, sensibilidade dos profissionais em turbosmurfs e steamdb, estilo dos profissionais nas <a href="https://www.hltv.org/stats/players" target="_blank" rel="noopener">tabelas de atributos do HLTV</a> (lidas em 26/12/2026).</li>
     <li><b>Ressalvas:</b> 21 demos ainda é pouco. Com mais partidas, itens mudam de nível: o tempo até o dano foi forte com 13 e 14 e voltou a provável com 19, e o duelo que vira kill fez o caminho contrário. As 7 partidas desde 21/12 foram muito boas e puxam as médias. Cada item mostra o seu nível de confiança. O teto e os marcos de distribuição são estimativas.</li>
   </ul>
 </section>
 </div>
 
-<p class="note" style="margin-top:28px">Página pessoal de acompanhamento, atualizada em 25/12/2026. Sem afiliação com a Valve nem com o csstats.gg; Counter-Strike é marca da Valve Corporation.</p>
+<p class="note" style="margin-top:28px">Página pessoal de acompanhamento, atualizada em 26/12/2026. Sem afiliação com a Valve, o csstats.gg nem o HLTV; Counter-Strike é marca da Valve Corporation.</p>
 </main>
 </div>
 
@@ -1192,6 +1221,22 @@ const DET={"554140640":{"mapa":"de_mirage","placar":[13,11],"inicio":"CT","lados
 // highlights: gerado por extra/highlights.py. [round, lado, venceu, pontos, kills, clutch 1vN, tick da 1ª kill, duração, [rápido, todas HS], [[arma, HS, metros, detalhes, lugar]]]
 const HL={"547714535":[[8,"TR",1,7.0,3,2,40981,34,[0,0],[["AWP",0,27,[],"Sun Room"],["AWP",0,17,[],"bomb B"],["AWP",0,17,[],"bomb B"]]],[13,"CT",0,6.5,3,0,71356,39,[0,1],[["USP-S",1,37,["smoke","HS de longe"],"bomb A"],["USP-S",1,16,[],"garagem"],["USP-S",1,5,[],"Useless"]]]],"547661645":[[9,"CT",1,3.0,2,1,47651,22,[0,0],[["M4A1-S",0,12,[],"Heaven"],["M4A1-S",0,11,[],"Rafters"]]]],"549239253":[[2,"CT",1,3.0,3,0,7971,6,[0,0],[["granada HE",0,12,[],"Rafters"],["MP9",0,7,[],"Hut"],["MP9",0,10,[],"Hut"]]]],"549672844":[[10,"CT",1,6.0,4,0,69558,40,[0,0],[["MP9",0,8,[],"meio"],["MP9",0,6,[],"Headshot"],["AK-47",0,19,[],"bomb B"],["AK-47",0,21,[],"bomb B"]]],[11,"CT",1,3.0,3,0,75175,17,[0,0],[["AK-47",0,21,[],"Sandbags"],["AK-47",1,9,[],"meio"],["AK-47",1,22,[],"Sandbags"]]]],"549642512":[[3,"CT",1,4.0,2,2,23175,4,[0,0],[["granada HE",0,29,[],"bomb B"],["Galil",1,10,[],"bomb B"]]]],"550629890":[[6,"TR",1,2.0,1,0,37833,0,[0,0],[["AK-47",0,20,["cego"],"lado de fora"]]]],"550727423":[[1,"TR",1,3.0,3,0,5038,16,[0,0],[["Glock",0,17,[],"meio"],["Glock",1,8,[],"Jungle"],["Glock",1,18,[],"bomb A"]]],[9,"TR",0,3.0,3,0,59272,16,[0,0],[["AK-47",0,20,[],"bomb A"],["AK-47",0,13,[],"bomb A"],["AK-47",0,7,[],"bomb A"]]],[13,"CT",1,5.5,3,0,84952,2,[1,0],[["USP-S",1,20,[],"bomb B"],["molotov",0,14,[],"bomb B"],["USP-S",1,19,[],"bomb B"]]],[22,"CT",1,3.0,3,0,136097,30,[0,0],[["AWP",0,39,[],"janela"],["AWP",0,40,[],"base CT"],["Five-SeveN",0,9,[],"meio"]]]],"551048473":[[11,"TR",1,2.5,1,0,60847,0,[0,0],[["AK-47",1,48,["parede","HS de longe"],"topo do meio"]]]],"551545430":[[5,"CT",0,7.5,4,0,30114,5,[1,0],[["M4A4",0,13,[],"Alley"],["M4A4",0,31,[],"Alley"],["M4A4",0,16,[],"bomb B"],["M4A4",0,13,[],"bomb B"]]],[7,"CT",0,4.5,3,0,40020,32,[0,0],[["MP9",0,10,[],"meio"],["AK-47",1,6,["smoke"],"TR Upper"],["AK-47",1,17,[],"bomb B"]]]],"551720355":[[14,"CT",1,2.0,2,0,92738,1,[0,0],[["MP9",0,4,["no ar"],"meio"],["MP9",0,12,[],"meio"]]]],"551692912":[[13,"TR",1,9.0,3,2,100781,40,[0,0],[["Glock",0,4,["no ar"],"Checkers"],["Glock",1,17,[],"bomb B"],["Glock",1,6,[],"bomb B"]]]],"551720947":[[12,"CT",1,1.5,1,0,79917,0,[0,0],[["MP9",1,5,["parede"],"TR Upper"]]]],"551710116":[[4,"TR",1,10.5,4,1,25633,36,[0,0],[["AWP",0,23,["parede"],"meio"],["AWP",0,31,[],"meio"],["AK-47",0,13,[],"Connector"],["AK-47",1,13,[],"bomb A"]]],[7,"TR",1,5.5,3,0,42665,8,[0,0],[["Tec-9",1,7,[],"bomb A"],["Tec-9",0,27,[],"bomb A"],["AK-47",1,34,["smoke","HS de longe"],"bomb A"]]],[15,"CT",0,6.0,3,0,96030,78,[0,0],[["M4A1-S",0,20,["smoke"],"meio"],["AK-47",1,14,[],"Catwalk"],["AK-47",0,25,["smoke"],"Catwalk"]]]],"552321107":[[1,"CT",1,4.5,3,0,3673,5,[1,0],[["USP-S",1,27,[],"banana"],["USP-S",0,27,[],"banana"],["USP-S",1,18,[],"banana"]]],[2,"CT",1,13.0,5,0,6788,29,[0,0],[["MP9",0,23,[],"banana"],["MP9",1,18,["parede"],"banana"],["MP9",0,24,[],"banana"],["MP9",0,3,[],"banana"],["MP9",1,6,["parede"],"apartamento"]]]],"552680611":[[17,"TR",0,5.0,3,0,91426,10,[0,0],[["AK-47",0,29,[],"topo do meio"],["AK-47",1,30,["HS de longe"],"topo do meio"],["AK-47",1,33,["HS de longe"],"topo do meio"]]],[18,"TR",1,4.0,3,0,99548,45,[0,1],[["AK-47",1,5,[],"portas do meio"],["AK-47",1,7,[],"base CT"],["AK-47",1,17,[],"base CT"]]]],"552768045":[[10,"TR",1,6.0,3,0,55633,41,[0,0],[["AK-47",1,19,["parede"],"meio"],["AK-47",1,16,["parede"],"meio"],["AK-47",0,13,[],"portas do meio"]]],[11,"TR",1,3.0,3,0,61684,12,[0,0],[["AK-47",0,14,[],"portas do Long"],["AK-47",1,27,[],"portas do Long"],["AK-47",0,33,[],"Long A"]]],[20,"CT",1,5.5,3,0,107956,4,[1,0],[["AK-47",1,9,[],"bomb B"],["AK-47",0,11,[],"bomb B"],["AK-47",0,8,[],"bomb B"]]]],"553195848":[[3,"CT",1,6.0,3,1,13168,69,[0,0],[["M4A4",0,33,[],"Highway"],["M4A4",1,11,[],"Highway"],["AK-47",0,10,[],"bomb A"]]],[12,"CT",1,3.0,2,1,85472,42,[0,0],[["M4A4",1,12,[],"Highway"],["M4A4",0,15,[],"Catwalk"]]],[15,"TR",1,3.0,2,1,105790,17,[0,0],[["Desert Eagle",1,8,[],"bomb A"],["Desert Eagle",1,8,[],"bomb A"]]]],"553216767":[[4,"TR",1,3.0,1,1,20349,0,[0,0],[["AK-47",1,16,[],"Connector"]]],[11,"TR",0,3.0,2,0,72248,58,[0,0],[["AK-47",1,5,["smoke","parede"],"Underpass"],["AK-47",0,11,[],"meio"]]],[17,"CT",1,3.0,2,1,110154,7,[0,0],[["AK-47",1,22,[],"escada"],["AK-47",1,7,[],"bomb A"]]]],"553320237":[[1,"TR",1,4.0,3,0,3673,14,[0,1],[["Glock",1,18,[],"bomb B"],["Glock",1,13,[],"bomb B"],["Glock",1,5,[],"bomb B"]]],[4,"TR",1,6.0,4,0,16854,52,[0,0],[["AK-47",1,17,[],"B Main"],["AK-47",0,19,[],"bomb B"],["AK-47",1,28,[],"Tree Room"],["AK-47",1,10,[],"B Halls"]]],[12,"TR",1,11.0,3,3,66542,8,[0,0],[["AK-47",0,5,[],"Bear"],["AK-47",0,6,[],"Bear"],["AK-47",1,8,[],"bomb B"]]]],"554140640":[[5,"CT",1,3.0,1,1,34333,0,[0,0],[["M4A4",0,4,[],"caminhão"]]],[6,"CT",1,3.0,3,0,39386,64,[0,0],[["M4A1-S",0,28,[],"bomb A"],["M4A1-S",0,14,[],"bomb A"],["M4A1-S",0,13,[],"bomb A"]]],[11,"CT",1,4.0,3,0,75135,75,[0,0],[["Five-SeveN",1,7,[],"Palace"],["AK-47",1,60,["HS de longe"],"bomb A"],["AK-47",0,60,[],"bomb A"]]],[13,"TR",1,4.0,1,2,89416,0,[0,0],[["Glock",1,27,[],"rampa TR"]]]],"554139483":[[11,"CT",1,3.0,1,0,65514,0,[0,0],[["Desert Eagle",1,25,["smoke","parede"],"Ladder"]]]]};
 const DORDER=[554139483,554140640,553320237,553216767,553195848,552768045,552680611,552321107,551710116,551720947,551692912,551720355,551545430,551048473,550727423,550629890,549642512,549672844,549239253,547661645,547714535];
+// --- estilo e pro: gerado por extra/estilo.py e extra/pro_parecido.py; notas [você, margem de, margem até, média dos pros]
+const EST={"at":["Entrada","Troca","Abertura","Fim de round","Sniper","Utilitária"],"voce":{"CT":[[47,38,58,51],[65,54,76,53],[33,20,51,49],[65,49,78,52],[19,4,55,21],[74,59,86,59]],"TR":[[48,34,63,48],[58,47,70,53],[75,59,86,47],[38,24,54,49],[31,2,81,19],[37,28,48,53]]},"pros":[["21062","MATYS","G2","geral",[55,50,21,62,0,68,54,66,58,35,0,35]],["19808","tN1R","Spirit","geral",[54,51,41,43,2,78,51,53,51,42,2,35]],["21163","susp","HEROIC","geral",[48,51,38,54,0,58,71,59,80,22,1,34]],["14932","faveN","BIG","CT",[42,63,24,64,17,56,80,79,28,50,1,40]],["18987","b1t","Natus Vincere","CT",[60,64,39,48,11,78,42,69,38,56,3,43]],["13666","Brollan","HEROIC","TR",[66,50,69,29,0,83,60,46,72,41,2,46]],["9436","NertZ","G2","TR",[36,36,74,50,12,64,51,48,79,40,5,50]]],"top":[["21062","MATYS","G2",89,89,89,82],["19808","tN1R","Spirit",88,88,89,85],["21163","susp","HEROIC",88,89,87,72],["21288","venomzera","MIBR",86,88,84,32],["18987","b1t","Natus Vincere",87,92,82,40],["20275","Techno","The MongolZ",86,87,85,34],["23553","dziugss","FUT",87,88,87,25],["22279","PR","MOUZ",88,92,85,44]],"hab":[["TR","Rounds em que está no primeiro duelo","28%","19%"],["TR","Kills em quem atirava num colega, por round","0,14","0,08"],["CT","Chances de troca por round","0,29","0,21"],["CT","Kills em inimigo já ferido por um colega","40%","28%"],["TR","Assistências por round","0,28","0,22"],["CT","Tempo vivo por round","53 s","48 s"],["CT","Molotovs por round","0,44","0,35"],["TR","Vivo na hora do plant","51%","63%"],["TR","HE por round","0,15","0,30"],["TR","Smokes por round","0,36","0,45"],["CT","Inimigos cegos por flash","0,48","0,72"]],"mapas":[["Mirage",60,100,82,"65–37","Catwalk (17)",68,97,74,"63–51",25],["Cache",51,113,75,"57–32","bomb A (8)",45,98,74,"41–30",27],["Dust2",23,59,77,"12–15","portas do meio (7)",33,109,75,"33–20",36],["Nuke",27,71,82,"20–14","rampa (9)",27,68,77,"19–18",30],["Inferno",24,97,84,"23–16","topo do meio (5)",22,44,69,"6–20",27],["Ancient",24,75,76,"20–19","meio (5)",9,101,83,"6–8",33]]};
+(function(){
+  const pick=document.getElementById("es-pick"),lado={geral:"conjunto",CT:"CT",TR:"TR"};
+  pick.innerHTML=EST.pros.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${p[1]} · ${lado[p[3]]}</button>`).join("");
+  function show(i){const p=EST.pros[i];
+    pick.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+    fill("es-nome",`${p[1]}, ${p[2]}`);
+    fill("es-bars",["CT","TR"].map((s,k)=>`<div class="side ${s.toLowerCase()}"><h3 class="t-${s.toLowerCase()}">${s}</h3>${EST.at.map((a,j)=>{const v=EST.voce[s][j],q=p[4][j+6*k];
+      return `<div class="es" role="img" aria-label="${a} no ${s}: você ${v[0]}, ${p[1]} ${q}, média ${v[3]}"><span>${a}</span><div class="t"><u style="left:${v[1]}%;width:${v[2]-v[1]}%"></u><i style="width:${v[0]}%"></i><em style="left:${v[3]}%"></em><s style="left:${q}%"></s></div><b>${v[0]}</b></div>`}).join("")}</div>`).join(""))}
+  pick.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+  show(0);
+  fill("es-hab",EST.hab.map(r=>`<tr><td>${r[1]}</td><td class="t-${r[0].toLowerCase()}">${r[0]}</td><td class="num me">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join(""));
+  fill("es-top",EST.top.map(r=>`<tr><td><b>${r[1]}</b> <span class="note">${r[2]}</span></td><td class="num me">${r[3]}%</td><td class="num">${r[4]}%</td><td class="num">${r[5]}%</td><td class="num">${r[6]}%</td></tr>`).join(""));
+  fill("es-mapas",EST.mapas.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td class="num ${r[2]>r[3]?"g":"b"}">${r[2]} (${r[3]})</td><td class="num">${r[4]}</td><td>${r[5]}</td><td class="num">${r[6]}</td><td class="num ${r[7]>r[8]?"g":"b"}">${r[7]} (${r[8]})</td><td class="num">${r[9]}</td><td class="num">${r[10]}%</td></tr>`).join(""));
+})();
 // --- highlights: lista dos melhores rounds, com o minuto do replay (tick / 64)
 const hlHTML=(function(){
   const mOf=id=>DEMOS[id].m||MATCHES[MATCHES.length-1-IDS.indexOf(+id)];
